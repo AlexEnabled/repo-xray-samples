@@ -1,16 +1,16 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Five real reports for requests, flask, express, cobra and ripgrep: entry points, what is load-bearing, where the risk is, and what your tests cannot see. Nothing is executed to produce them.">
+<meta name="description" content="A free one-file tool you can run now, and five real reports for requests, flask, express, cobra and ripgrep: entry points, what is load-bearing, where the risk is, and what your tests cannot see. Nothing is executed to produce them.">
 <link rel="canonical" href="https://alexenabled.github.io/repo-xray-samples/index.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Repo X-Ray &amp; env-xray">
 <meta property="og:title" content="Repo X-Ray - read a codebase you don't know, without running it">
-<meta property="og:description" content="Five real reports for requests, flask, express, cobra and ripgrep: entry points, what is load-bearing, where the risk is, and what your tests cannot see. Nothing is executed to produce them.">
+<meta property="og:description" content="A free one-file tool you can run now, and five real reports for requests, flask, express, cobra and ripgrep: entry points, what is load-bearing, where the risk is, and what your tests cannot see. Nothing is executed to produce them.">
 <meta property="og:url" content="https://alexenabled.github.io/repo-xray-samples/index.html">
 <meta property="og:image" content="https://alexenabled.github.io/repo-xray-samples/og-repo-xray.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Repo X-Ray - read a codebase you don't know, without running it">
-<meta name="twitter:description" content="Five real reports for requests, flask, express, cobra and ripgrep: entry points, what is load-bearing, where the risk is, and what your tests cannot see. Nothing is executed to produce them.">
+<meta name="twitter:description" content="A free one-file tool you can run now, and five real reports for requests, flask, express, cobra and ripgrep: entry points, what is load-bearing, where the risk is, and what your tests cannot see. Nothing is executed to produce them.">
 <meta name="twitter:image" content="https://alexenabled.github.io/repo-xray-samples/og-repo-xray.png">
 <title>Repo X-Ray - read a codebase you don't know</title>
 <style>
@@ -37,6 +37,11 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:v
 <h1>Repo X-Ray</h1>
 <p class="lede">You have just been handed a codebase you do not know. One command, one HTML page, under a second.</p>
 <pre>repo-xray ~/work/their-codebase --open</pre>
+<h2>Run something free, right now</h2>
+<p><b><a href="https://github.com/AlexEnabled/repo-xray-lite">repo-xray-lite</a></b> is one Python file, MIT licensed, no dependencies and no install. It answers the first ten minutes of questions &mdash; how do I run this, what is big, what changes constantly, who is the only person who has ever touched it, is a credential committed:</p>
+<pre>curl -O https://raw.githubusercontent.com/AlexEnabled/repo-xray-lite/master/repo-xray-lite.py
+python3 repo-xray-lite.py /path/to/repo</pre>
+<p>It does not build the import graph, so it cannot tell you what your tests never reach, what is genuinely dead, or which imports will break in CI. That is the paid tool below. The free one is the honest half, not a crippled demo.</p>
 <h2>See what it produces, before you buy anything</h2>
 <p>Five real reports for repositories you already know, one per supported language. Nothing was executed to produce them - the tool read the files and <code>git log</code>.</p>
 <div class="cards">
