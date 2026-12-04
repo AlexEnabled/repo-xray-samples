@@ -14,6 +14,12 @@ the risk is, and what will break in CI.
 
 Nothing was executed to produce them. The tool read the files and `git log`.
 
+## Read this first
+
+**[Fourteen ways a static analyser lies to you](https://alexenabled.github.io/repo-xray-samples/why-dead-code-tools-lie.html)**
+— every false finding this tool produced on requests, flask, express and a real in-house monorepo,
+and what each one actually was. Useful whether or not you ever run this thing.
+
 ## Why these findings can be trusted
 
 On all three repositories it reports **no missing production dependencies** — because there are

@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourteen ways a static analyser lies to you</title>
+<meta name="description" content="Every false finding a codebase reader gave on requests, flask, express and a real in-house monorepo - and what each one turned out to be.">
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0;--warn:#b4690e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--line:#262b35;--ink:#e9ebf0;--muted:#99a2b2;--accent:#7aa2f7;--warn:#e0a84a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:46px 20px 80px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:20px;margin:40px 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:30px 0 6px}
+p{margin:12px 0}
+a{color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 26px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px ui-monospace,Menlo,Consolas,monospace;margin:14px 0}
+code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+pre code{border:0;padding:0;background:none}
+blockquote{border-left:3px solid var(--warn);margin:16px 0;padding:6px 14px;color:var(--ink);background:var(--panel);border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 18px;margin:10px 0}
+footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style></head><body><div class="wrap">
+
+<h1>Fourteen ways a static analyser lies to you</h1>
+<p class="lede">Every false finding my codebase reader produced on requests, flask, express and a
+real in-house monorepo — and what each one actually was.</p>
+<p class="meta">4 December 2026</p>
+
+<p>Dead-code and dependency tools all fail the same way. You run one on a repository you know, it
+tells you eleven files are unused, you check three, all three are alive, and you never open it
+again. The tool was not wrong about static reachability. It was wrong about what reachability
+means in a real project.</p>
+
+<p>I spent a day pointing one at four codebases and fixing every answer that was not true. Here is
+the whole list, because the failures are more instructive than the successes — and because every
+one of them is a thing your current tool is probably still doing.</p>
+
+<h2>1. It reads files the project does not have</h2>
+<p>First run on a repository with generated test fixtures: <b>74 seconds, 549,826 files</b>. The
+data a test writes is not source, and it is not committed. Walking the directory tree is both
+slower and wrong.</p>
+<pre><code>git ls-files -z</code></pre>
+<p>0.02 seconds, 67 files, and <code>.gitignore</code> is honoured for free because git already
+did that work. If the project is a git checkout, its own file list is the right answer.</p>
+
+<h2>2. It looks for the manifest in the wrong place</h2>
+<p>A monorepo with <code>backend/pyproject.toml</code> and <code>frontend/package.json</code> and
+nothing at the root. Result: <b>every single import reported as an undeclared dependency</b> —
+about 130 confident findings, all noise. Looking one level down fixes it, and it is also where the
+real commands live: the report had been leading with 33 stray scripts while
+<code>cd frontend && npm run dev</code> went unmentioned.</p>
+
+<h2>3. It calls framework-loaded code dead</h2>
+<p>Alembic runs every file in <code>versions/</code>. Django loads <code>migrations/</code>.
+pytest collects <code>conftest.py</code>. Nothing imports any of them, and all of them run.
+That was <b>248 false findings</b> on one repository.</p>
+
+<h2>4. It calls your config files dead</h2>
+<p><code>vite.config.ts</code>, <code>eslint.config.js</code>, everything in
+<code>scripts/</code>. Run by a tool, never imported. Same for anything with a shebang.</p>
+
+<h2>5. It resolves relative imports with the wrong language's rules</h2>
+<p>In Python, <code>..mod</code> means two package levels up. In JavaScript,
+<code>../lib/api</code> is path arithmetic. Treat them the same and
+<code>'../lib/api'</code> resolves against the filesystem root and silently disappears — so
+<code>lib/api.ts</code>, imported by half the application, lands in the dead-code list.</p>
+<blockquote>The dangerous bugs in this class are the silent ones. A resolver that throws gets
+fixed. A resolver that returns <code>None</code> produces a confident, wrong, plausible-looking
+report.</blockquote>
+
+<h2>6. It does not know what a bundler does</h2>
+<pre><code>const found = import.meta.glob&lt;{ default: ComponentType }&gt;('./*.tsx')</code></pre>
+<p>Nine lazily registered widgets, every one reported unused. Two separate problems: the pattern
+has to survive the TypeScript generic between the name and the call, and the glob has to be
+expanded and matched against real paths. Both are doable. Pretending the files are dead is not.</p>
+
+<h2>7. It stays silent about what it cannot see</h2>
+<p>When the target is a variable — <code>importlib.import_module(name)</code>, a dynamic
+<code>import()</code> — no static reader can know what is loaded. The honest move is to resolve
+the literal cases, count the rest, and print a warning on the dead-code section saying it cannot be
+trusted in this repository. A tool that knows the limits of its own method is worth more than one
+that is confidently wrong.</p>
+
+<h2>8. It misses the commonest import shape in Python</h2>
+<pre><code>from . import gitinfo</code></pre>
+<p>The module name is in the alias list, not in <code>node.module</code>. Drop it and every module
+imported that way looks dead. I found this by running the tool on itself.</p>
+
+<h2>9. It counts committed build output as source</h2>
+<p>A <code>dist-prev/</code> folder someone committed: fifteen hashed asset bundles in the
+dead-code list, and the line count inflated by a few thousand lines of minified JavaScript.</p>
+
+<h2>10. It does not know what ships with the runtime</h2>
+<p><code>node:path</code> is a Node builtin. <code>setuptools</code> is the build system.
+<code>cStringIO</code> is Python 2. None of them belong in a missing-dependency list.</p>
+
+<h2>11. It does not understand <code>try: import</code></h2>
+<pre><code>try:
+    import simplejson as json
+    has_simplejson = True
+except ImportError:
+    import json
+
+if has_simplejson:
+    from simplejson import JSONDecodeError</code></pre>
+<p>That is from <b>requests</b>. The author has plainly handled the package being absent. Calling
+it a missing dependency is the tool failing to read Python. Note the second import, outside the
+<code>try</code> — which is why "every import must be guarded" is the wrong rule, and "handled
+anywhere means optional" is the right one.</p>
+
+<h2>12. It cannot tell a dev dependency from a broken install</h2>
+<p><b>flask</b> imports <code>docutils</code> in <code>docs/conf.py</code> and
+<code>pytest</code> in its tests. Neither will break an install. Mixed into one list they are
+noise; on their own line — "missing, but only for tests, docs or examples" — they are a real,
+small, fixable finding.</p>
+
+<h2>13. It raises test fixtures as leaked credentials</h2>
+<p>Four private keys in <b>requests</b>, all under <code>tests/certs/</code>, all committed on
+purpose. Worth listing. Not worth putting at the top of a report as if production had leaked.</p>
+
+<h2>14. It judges languages it never parsed</h2>
+<p>Point a Python/JavaScript import graph at a Go and Rust repository and you get
+"0% test-reachable, 2 dead files". Both statements are fabrications about files the tool never
+read. The fix is to exclude them and say so in the report.</p>
+
+<h3>And one that costs money</h3>
+<p>On a <code>--filter=blob:none</code> partial clone, <code>git log --numstat</code> needs file
+contents, so git quietly starts fetching every missing blob. My run went past two minutes before I
+killed it. A tool that claims to only read your repository must detect that and decline.</p>
+
+<h2>What the list is worth</h2>
+<p>After all fourteen, pointed at three well-maintained repositories, the tool reports <b>no
+missing production dependencies on any of them</b> — because there are none. Pointed at a real
+in-house monorepo, it found 14 undeclared imports and 8 dead files that were all genuinely
+undeclared and genuinely dead.</p>
+<p>That is the only benchmark that matters for this kind of tool: <b>silence on healthy code.</b>
+Anything that lists findings on requests and flask is telling you about itself, not about them.</p>
+
+<h2>See the reports</h2>
+<p>The three reports are here, unedited, generated in under a second each:</p>
+<table>
+<tr><th>Repository</th><th>Report</th><th>What it found</th></tr>
+<tr><td><a href="https://github.com/psf/requests">requests</a></td><td><a href="requests.html">requests.html</a></td><td>95% of shipped modules test-reachable, no missing deps, 4 keys all in test fixtures</td></tr>
+<tr><td><a href="https://github.com/pallets/flask">flask</a></td><td><a href="flask.html">flask.html</a></td><td>96% reachable, 16 years of history, <code>app.py</code> at 139 commits is the hotspot</td></tr>
+<tr><td><a href="https://github.com/expressjs/express">express</a></td><td><a href="express.html">express.html</a></td><td><code>lib/response.js</code> at 397 commits, 25 demo apps correctly kept out of the headline</td></tr>
+</table>
+
+<p>The tool is Repo X-Ray. It executes nothing, needs no network, has no dependencies, and writes
+one self-contained HTML page you can hand to a client.</p>
+<p><a class="cta" href="https://appenable.gumroad.com/l/aiblnz">Repo X-Ray — $39</a></p>
+
+<footer>Author names in the sample reports are replaced with Author A, B and C — that is the
+tool's <code>--anonymise</code> flag, for reports that leave your team. Every number here is from
+my own runs on 4 December 2026, on the repositories named.</footer>
+</div></body></html>

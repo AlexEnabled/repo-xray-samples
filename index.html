@@ -28,9 +28,9 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:v
 <h2>See what it produces, before you buy anything</h2>
 <p>Three real reports for three repositories you already know. Nothing was executed to produce them - the tool read the files and <code>git log</code>.</p>
 <div class="cards">
-  <a class="card" href="requests.html"><b>requests</b><span>12,000 lines of Python, 6,500 commits</span></a>
-  <a class="card" href="flask.html"><b>flask</b><span>18,000 lines, 16 years of history</span></a>
-  <a class="card" href="express.html"><b>express</b><span>21,000 lines of JavaScript</span></a>
+  <a class="card" href="requests.html"><b>requests</b><span>95% of shipped modules test-reachable, no missing deps, 4 keys &mdash; all test fixtures</span></a>
+  <a class="card" href="flask.html"><b>flask</b><span>96% reachable, 16 years of history, app.py at 139 commits is the hotspot</span></a>
+  <a class="card" href="express.html"><b>express</b><span>lib/response.js at 397 commits; 25 demo apps kept out of the headline</span></a>
 </div>
 <h2>What it answers</h2>
 <ul>
@@ -42,6 +42,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:v
 </ul>
 <h2>Why the findings are worth reading</h2>
 <p>Dead-code tools fail the same way: confidently wrong, you check three findings, all three are fine, and you never open the tool again.</p>
+<p><a href="why-dead-code-tools-lie.html"><b>Fourteen ways a static analyser lies to you</b></a> &mdash; every false finding this tool produced on the repositories above, and what each one actually was. It is the most useful thing on this site even if you never buy anything.</p>
 <p>On the three repositories above it reports <b>no missing production dependencies</b>, because there are none. It knows that an import inside <code>try: / except ImportError:</code> is optional by design, that <code>node:path</code> is a builtin, that a package imported only from <code>docs/</code> is a dev dependency, that config files and <code>scripts/</code> tools are run rather than imported, and that <code>import.meta.glob('./*.tsx')</code> really does load those files. Where code is loaded from a variable it cannot resolve, the report says the dead-code list cannot be trusted rather than guessing.</p>
 <h2>It never runs your code</h2>
 <p>No import, no install, no test run, no network. It will not even read per-file history on a partial clone, because that would quietly download every missing file.</p>
