@@ -26,11 +26,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:v
 <p class="lede">You have just been handed a codebase you do not know. One command, one HTML page, under a second.</p>
 <pre>repo-xray ~/work/their-codebase --open</pre>
 <h2>See what it produces, before you buy anything</h2>
-<p>Three real reports for three repositories you already know. Nothing was executed to produce them - the tool read the files and <code>git log</code>.</p>
+<p>Five real reports for repositories you already know, one per supported language. Nothing was executed to produce them - the tool read the files and <code>git log</code>.</p>
 <div class="cards">
   <a class="card" href="requests.html"><b>requests</b><span>95% of shipped modules test-reachable, no missing deps, 4 keys &mdash; all test fixtures</span></a>
   <a class="card" href="flask.html"><b>flask</b><span>96% reachable, 16 years of history, app.py at 139 commits is the hotspot</span></a>
   <a class="card" href="express.html"><b>express</b><span>lib/response.js at 397 commits; 25 demo apps kept out of the headline</span></a>
+  <a class="card" href="cobra.html"><b>cobra</b> <span style="opacity:.6">Go</span><span>100% test-reachable; command.go at 252 commits</span></a>
+  <a class="card" href="ripgrep.html"><b>ripgrep</b> <span style="opacity:.6">Rust</span><span>63% reachable by import - the rest is integration tests running the built binary</span></a>
 </div>
 <h2>What it answers</h2>
 <ul>
@@ -42,11 +44,11 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:v
 </ul>
 <h2>Why the findings are worth reading</h2>
 <p>Dead-code tools fail the same way: confidently wrong, you check three findings, all three are fine, and you never open the tool again.</p>
-<p><a href="why-dead-code-tools-lie.html"><b>Fourteen ways a static analyser lies to you</b></a> &mdash; every false finding this tool produced on the repositories above, and what each one actually was. It is the most useful thing on this site even if you never buy anything.</p>
-<p>On the three repositories above it reports <b>no missing production dependencies</b>, because there are none. It knows that an import inside <code>try: / except ImportError:</code> is optional by design, that <code>node:path</code> is a builtin, that a package imported only from <code>docs/</code> is a dev dependency, that config files and <code>scripts/</code> tools are run rather than imported, and that <code>import.meta.glob('./*.tsx')</code> really does load those files. Where code is loaded from a variable it cannot resolve, the report says the dead-code list cannot be trusted rather than guessing.</p>
+<p><a href="why-dead-code-tools-lie.html"><b>Fifteen ways a static analyser lies to you</b></a> &mdash; every false finding this tool produced on the repositories above, and what each one actually was. It is the most useful thing on this site even if you never buy anything.</p>
+<p>On the five repositories above it reports <b>no missing production dependencies and no dead files</b>, because there are none. It knows that an import inside <code>try: / except ImportError:</code> is optional by design, that <code>node:path</code> is a builtin, that a package imported only from <code>docs/</code> is a dev dependency, that config files and <code>scripts/</code> tools are run rather than imported, and that <code>import.meta.glob('./*.tsx')</code> really does load those files. Where code is loaded from a variable it cannot resolve, the report says the dead-code list cannot be trusted rather than guessing.</p>
 <h2>It never runs your code</h2>
 <p>No import, no install, no test run, no network. It will not even read per-file history on a partial clone, because that would quietly download every missing file.</p>
 <p><a class="cta" href="https://appenable.gumroad.com/l/aiblnz">Get Repo X-Ray - $39</a></p>
-<p style="color:var(--muted);font-size:14px">Python 3.10+, no dependencies. One developer, every repository you work on, client work included.</p>
+<p style="color:var(--muted);font-size:14px">Python, JavaScript/TypeScript, Go and Rust get the import graph; other languages are inventoried and explicitly not judged. Python 3.10+, no dependencies. One developer, every repository you work on, client work included.</p>
 <footer>The sample reports above have author names replaced with Author A, B, C - that is the tool's <code>--anonymise</code> flag, meant for reports that leave your team. Measurements are the tool's own, taken on 4 December 2026.</footer>
 </div></body></html>

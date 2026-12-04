@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cobra  ·  github.com/spf13/cobra - Repo X-Ray</title><style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0;
+--warn:#b4690e;--bad:#b3261e;--good:#146c43;--chip:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--line:#262b35;--ink:#e9ebf0;
+--muted:#99a2b2;--accent:#7aa2f7;--warn:#e0a84a;--bad:#f08a80;--good:#7ddc9a;--chip:#1d212a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,-apple-system,
+"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:34px 20px 72px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.015em}
+h2{font-size:17px;margin:34px 0 10px;letter-spacing:-.01em;scroll-margin-top:12px}
+h3{font-size:14px;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+p{margin:8px 0}
+a{color:var(--accent)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px;
+overflow-x:auto;margin:10px 0}
+.lede{color:var(--muted);font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.stat .n{font-size:23px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:12px;margin-top:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.bar{height:6px;background:var(--chip);border-radius:4px;overflow:hidden;min-width:60px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.pill{display:inline-block;background:var(--chip);color:var(--muted);border-radius:999px;
+padding:1px 9px;font-size:11.5px;margin-right:5px;white-space:nowrap}
+.pill.bad{background:rgba(179,38,30,.13);color:var(--bad)}
+.pill.warn{background:rgba(180,105,14,.14);color:var(--warn)}
+.pill.good{background:rgba(20,108,67,.14);color:var(--good)}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+ul{padding-left:19px;margin:8px 0}li{margin:3px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.toc a{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;
+text-decoration:none;font-size:12.5px;color:var(--ink)}
+.caveat{border-left:3px solid var(--warn);padding:8px 12px;background:var(--panel);
+border-radius:0 8px 8px 0;margin:10px 0;font-size:13.5px}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media print{body{background:#fff}.toc{display:none}.card,.stat{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<p class="muted small">Repo X-Ray &middot; 04 December 2026, 02:39
+ &middot; read in 0.4s &middot; nothing was executed</p>
+<h1>cobra  ·  github.com/spf13/cobra</h1>
+<p class="lede mono"></p>
+<div class="toc"><a href="#run">How to run it</a><a href="#map">What the code is</a><a href="#risk">Where the risk is</a><a href="#blind">What the tests cannot see</a><a href="#weight">Dead weight</a><a href="#deps">Dependencies</a><a href="#secrets">Secrets</a><a href="#method">Method and limits</a></div>
+<div class="grid">
+<div class="stat"><div class="n">16,765</div><div class="l">lines of code</div></div>
+<div class="stat"><div class="n">19</div><div class="l">source files</div></div>
+<div class="stat"><div class="n">17</div><div class="l">test files</div></div>
+<div class="stat"><div class="n">100%</div><div class="l">modules a test can reach</div></div>
+<div class="stat"><div class="n">992</div><div class="l">commits read</div></div>
+<div class="stat"><div class="n">4 months ago</div><div class="l">last commit</div></div>
+</div>
+<h2 id="run">How to run it</h2>
+<h3>make targets</h3>
+<ul><li><span class="mono">make default</span> <span class="muted small">Makefile</span></li><li><span class="mono">make all</span> <span class="muted small">Makefile</span></li><li><span class="mono">make fmt</span> <span class="muted small">Makefile</span></li><li><span class="mono">make lint</span> <span class="muted small">Makefile</span></li><li><span class="mono">make test</span> <span class="muted small">Makefile</span></li><li><span class="mono">make richtest</span> <span class="muted small">Makefile</span></li><li><span class="mono">make install_deps</span> <span class="muted small">Makefile</span></li><li><span class="mono">make clean</span> <span class="muted small">Makefile</span></li></ul>
+<h2 id="map">What the code is</h2>
+<table><thead><tr><th>Language</th><th>Files</th><th>Lines</th><th></th></tr></thead><tbody><tr><td class="">Go</td><td class="n">36</td><td class="n">16,765</td><td class=""><div class="bar"><i style="width:100%"></i></div></td></tr></tbody></table>
+<h3>The modules everything else leans on</h3>
+<p class="small muted">Imported by the most files. Read these first: they are the load-bearing walls, and a change here reaches furthest.</p>
+<table><thead><tr><th>Module</th><th>Imported by</th><th>Lines</th><th>A test reaches it</th></tr></thead><tbody><tr><td class=""><span class="mono">flag_groups.go</span></td><td class="n">12</td><td class="n">290</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">powershell_completions_test.go</span></td><td class="n">12</td><td class="n">33</td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">bash_completionsV2.go</span></td><td class="n">12</td><td class="n">484</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">completions_test.go</span></td><td class="n">12</td><td class="n">4,129</td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">command_test.go</span></td><td class="n">12</td><td class="n">2,954</td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">command.go</span></td><td class="n">12</td><td class="n">2,072</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">fish_completions.go</span></td><td class="n">12</td><td class="n">292</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">command_win.go</span></td><td class="n">12</td><td class="n">41</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">powershell_completions.go</span></td><td class="n">12</td><td class="n">350</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">args.go</span></td><td class="n">12</td><td class="n">144</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">bash_completions.go</span></td><td class="n">12</td><td class="n">709</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">active_help_test.go</span></td><td class="n">12</td><td class="n">400</td><td class=""><span class="pill bad">no</span></td></tr></tbody></table>
+<h2 id="risk">Where the risk is</h2>
+<p class="small muted">Churn multiplied by size. A big file that never changes is usually fine; a big file that changes constantly is where the bugs and the arguments live.</p>
+<table><thead><tr><th>File</th><th>Commits</th><th>Lines</th><th>Mostly written by</th><th>Tested</th></tr></thead><tbody><tr><td class=""><span class="mono">command.go</span></td><td class="n">252</td><td class="n">2,072</td><td class="">Author C <span class="muted">15%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">bash_completions.go</span></td><td class="n">82</td><td class="n">709</td><td class="">Author C <span class="muted">17%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">completions.go</span></td><td class="n">47</td><td class="n">1,024</td><td class="">Author D <span class="muted">30%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">cobra.go</span></td><td class="n">49</td><td class="n">246</td><td class="">Author B <span class="muted">37%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">zsh_completions.go</span></td><td class="n">30</td><td class="n">308</td><td class="">Author I <span class="muted">47%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">bash_completionsV2.go</span></td><td class="n">22</td><td class="n">484</td><td class="">Author J <span class="muted">50%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">doc/man_docs.go</span></td><td class="n">28</td><td class="n">246</td><td class="">Author A <span class="muted">18%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">powershell_completions.go</span></td><td class="n">19</td><td class="n">350</td><td class="">Author S <span class="muted">21%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">doc/md_docs.go</span></td><td class="n">21</td><td class="n">158</td><td class="">Author A <span class="muted">24%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">fish_completions.go</span></td><td class="n">15</td><td class="n">292</td><td class="">Author D <span class="muted">40%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">doc/yaml_docs.go</span></td><td class="n">13</td><td class="n">175</td><td class="">Author A <span class="muted">31%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">args.go</span></td><td class="n">13</td><td class="n">144</td><td class="">Author H <span class="muted">23%</span></td><td class=""><span class="pill good">yes</span></td></tr></tbody></table>
+<p class="small muted">The busiest test file is <span class="mono">command_test.go</span> (72 commits) - kept out of the table above so the code that ships comes first.</p>
+<p class="small muted">History read: 992 commits, 13 years ago to 4 months ago. Top committer overall: Author A <span class='muted'>11%</span>.</p>
+<h2 id="blind">What the tests cannot see</h2>
+
+<p>14 of 14 shipped modules are reachable from a test file by import (100%). <div class="bar"><i style="width:100%"></i></div></p>
+<p class="small muted">Reachable means a test imports it, directly or through another module. It is the floor, not coverage: a module can be reachable and still have none of its behaviour exercised. The modules below are the other case - nothing a test loads can even see them, so a green suite says nothing about them.</p>
+<p class="pill good">Every source module is reachable from the tests.</p>
+<h2 id="weight">Dead weight</h2>
+<p class="pill good">Nothing unreachable found.</p>
+<h3>11 TODO / FIXME / HACK markers</h3>
+<table><thead><tr><th>File</th><th>Count</th></tr></thead><tbody><tr><td class=""><span class="mono">CONDUCT.md</span></td><td class="n">3</td></tr><tr><td class=""><span class="mono">cobra.go</span></td><td class="n">3</td></tr><tr><td class=""><span class="mono">completions_test.go</span></td><td class="n">2</td></tr><tr><td class=""><span class="mono">CONTRIBUTING.md</span></td><td class="n">1</td></tr><tr><td class=""><span class="mono">command.go</span></td><td class="n">1</td></tr><tr><td class=""><span class="mono">command_test.go</span></td><td class="n">1</td></tr></tbody></table>
+<h2 id="deps">Dependencies</h2>
+<p class="small">Read from <span class="mono">go.mod</span>.</p>
+<h3>Declared but never imported</h3>
+<p class="small muted">Dead weight in the install, or a tool that is run rather than imported (formatters, type stubs, test plugins). Check before removing.</p>
+<p><span class="pill">github.com/cpuguy83/go-md2man/v2</span> <span class="pill">go.yaml.in/yaml/v3</span> <span class="pill">(</span></p>
+<h3>Missing, but only for tests, docs or examples</h3>
+<p class="small muted">Nothing in the shipped code imports these, so an install will not break - but a fresh contributor running the tests or building the docs will hit them.</p>
+<p><span class="pill warn">github.com/cpuguy83/go-md2man</span> <span class="pill warn">go.yaml.in</span></p>
+<h2 id="secrets">Secrets</h2>
+<p class="pill good">No committed credentials matched the patterns checked.</p><p class="small muted">Patterns covered: AWS keys, private key blocks, GitHub, Slack, Stripe, Google, OpenAI and Anthropic keys, JSON web tokens, and passwords assigned in code. A secret in a format not listed here would not be found, and this does not read the git history.</p>
+<h2 id="method">Method and limits</h2><div class="card small">
+<ul><li><b>Nothing was executed.</b> No import, no install, no test run. Every finding comes from reading the files and the git log.</li><li><b>What was read:</b> 65 files listed by <span class="mono">git ls-files</span>, 0 binary files skipped.</li><li><b>Imports are static.</b> A module loaded from a variable name is invisible; literal globs and module paths are resolved and counted.</li><li><b>Churn is not blame.</b> A file changing often can mean it is central, not that it is bad.</li><li><b>Reachable is not covered.</b> This measures what the tests can see, which is the floor beneath coverage, not a substitute for it.</li></ul></div>
+<footer>Generated by Repo X-Ray. 65 files read in 0.4s. Nothing in this report left your machine.</footer>
+</div></body></html>

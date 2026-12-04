@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fourteen ways a static analyser lies to you</title>
+<title>Fifteen ways a static analyser lies to you</title>
 <meta name="description" content="Every false finding a codebase reader gave on requests, flask, express and a real in-house monorepo - and what each one turned out to be.">
 <style>
 :root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0;--warn:#b4690e}
@@ -26,9 +26,9 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04
 footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 </style></head><body><div class="wrap">
 
-<h1>Fourteen ways a static analyser lies to you</h1>
-<p class="lede">Every false finding my codebase reader produced on requests, flask, express and a
-real in-house monorepo — and what each one actually was.</p>
+<h1>Fifteen ways a static analyser lies to you</h1>
+<p class="lede">Every false finding my codebase reader produced on requests, flask, express,
+cobra, ripgrep and a real in-house monorepo — and what each one actually was.</p>
 <p class="meta">4 December 2026</p>
 
 <p>Dead-code and dependency tools all fail the same way. You run one on a repository you know, it
@@ -36,8 +36,8 @@ tells you eleven files are unused, you check three, all three are alive, and you
 again. The tool was not wrong about static reachability. It was wrong about what reachability
 means in a real project.</p>
 
-<p>I spent a day pointing one at four codebases and fixing every answer that was not true. Here is
-the whole list, because the failures are more instructive than the successes — and because every
+<p>I spent a day pointing one at six codebases in four languages and fixing every answer that was
+not true. Here is the whole list, because the failures are more instructive than the successes — and because every
 one of them is a thing your current tool is probably still doing.</p>
 
 <h2>1. It reads files the project does not have</h2>
@@ -133,6 +133,31 @@ read. The fix is to exclude them and say so in the report.</p>
 contents, so git quietly starts fetching every missing blob. My run went past two minutes before I
 killed it. A tool that claims to only read your repository must detect that and decline.</p>
 
+<h2>15. It assumes block comments do not nest</h2>
+<p>This is my favourite, because the tool was wrong about a language feature in order to be wrong
+about dead code. Three live modules in <b>globset</b> — ripgrep's glob matcher — came out as
+unreachable. The modules are declared at the top of <code>lib.rs</code>:</p>
+<pre><code>mod fnv;
+mod glob;
+mod pathutil;</code></pre>
+<p>Plainly alive. But above them sits a doc comment that documents glob syntax, and it contains
+this:</p>
+<pre><code>/*!
+Match globs such as `src/**/*.rs` across platforms.
+*/</code></pre>
+<p>Look at <code>src/**/*.rs</code> as bytes rather than as a glob. It contains <code>/*</code>,
+and then it contains <code>*/</code>. <b>Rust block comments nest</b>, so the compiler counts one
+opened and one closed, and the comment continues to the real <code>*/</code>. My scanner did not
+nest, ended the comment at the first <code>*/</code> inside the glob pattern, and treated the
+remaining prose as code — losing 354 lines of the file, including every <code>mod</code>
+declaration below it.</p>
+<p>Go block comments, for the record, do not nest. So this is not one rule but two, and a shared
+scanner has to be told which language it is reading.</p>
+<p>The same pass had to learn that <code>'"'</code> is a Rust character literal and not the start
+of a string — otherwise that quote opens a string that runs to the end of the file — while
+<code>&amp;'a str</code> is a lifetime and not a character literal at all. The closing quote is
+what tells them apart.</p>
+
 <h2>What the list is worth</h2>
 <p>After all fourteen, pointed at three well-maintained repositories, the tool reports <b>no
 missing production dependencies on any of them</b> — because there are none. Pointed at a real
@@ -142,16 +167,23 @@ undeclared and genuinely dead.</p>
 Anything that lists findings on requests and flask is telling you about itself, not about them.</p>
 
 <h2>See the reports</h2>
-<p>The three reports are here, unedited, generated in under a second each:</p>
+<p>All five are here, unedited:</p>
 <table>
 <tr><th>Repository</th><th>Report</th><th>What it found</th></tr>
 <tr><td><a href="https://github.com/psf/requests">requests</a></td><td><a href="requests.html">requests.html</a></td><td>95% of shipped modules test-reachable, no missing deps, 4 keys all in test fixtures</td></tr>
 <tr><td><a href="https://github.com/pallets/flask">flask</a></td><td><a href="flask.html">flask.html</a></td><td>96% reachable, 16 years of history, <code>app.py</code> at 139 commits is the hotspot</td></tr>
 <tr><td><a href="https://github.com/expressjs/express">express</a></td><td><a href="express.html">express.html</a></td><td><code>lib/response.js</code> at 397 commits, 25 demo apps correctly kept out of the headline</td></tr>
+<tr><td><a href="https://github.com/spf13/cobra">cobra</a> <span class="muted">(Go)</span></td><td><a href="cobra.html">cobra.html</a></td><td>100% test-reachable, <code>command.go</code> at 252 commits, go.mod read for dependencies</td></tr>
+<tr><td><a href="https://github.com/BurntSushi/ripgrep">ripgrep</a> <span class="muted">(Rust)</span></td><td><a href="ripgrep.html">ripgrep.html</a></td><td>63% reachable by import — most of its testing is integration tests that run the built binary, which no import graph can see</td></tr>
 </table>
+<p class="muted">That last line is the kind of finding worth having. 63% is not a complaint about
+ripgrep's testing; it is a true statement about what <i>imports</i> reach, and the gap is exactly
+where a static reader has to admit what it cannot see.</p>
 
-<p>The tool is Repo X-Ray. It executes nothing, needs no network, has no dependencies, and writes
-one self-contained HTML page you can hand to a client.</p>
+<p>The tool is Repo X-Ray. Python, JavaScript/TypeScript, Go and Rust get the full import graph;
+any other language is inventoried and explicitly <i>not</i> judged by a graph that never read it.
+It executes nothing, needs no network, has no dependencies, and writes one self-contained HTML page
+you can hand to a client.</p>
 <p><a class="cta" href="https://appenable.gumroad.com/l/aiblnz">Repo X-Ray — $39</a></p>
 
 <footer>Author names in the sample reports are replaced with Author A, B and C — that is the
