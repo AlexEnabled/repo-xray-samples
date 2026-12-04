@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why environment-variable linters cry wolf</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--line:#262b35;--ink:#e9ebf0;--muted:#99a2b2;--accent:#7aa2f7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:31px;margin:0 0 8px;letter-spacing:-.015em}
+h2{font-size:18px;margin:36px 0 10px}
+p{margin:10px 0}
+a{color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);margin:0 0 20px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px ui-monospace,Menlo,Consolas,monospace}
+code{font:13px ui-monospace,Menlo,Consolas,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;text-decoration:none;color:inherit;display:block}
+.card b{display:block;font-size:16px;margin-bottom:3px}
+.card span{color:var(--muted);font-size:13.5px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 18px;margin:8px 0}
+ul{padding-left:20px}li{margin:5px 0}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style></head><body><div class="wrap">
+
+<h1>Why environment-variable linters cry wolf</h1>
+<p class="lede">Across four production repositories, a config analyser produced 239 findings. 215 of them were wrong. Here is every one, grouped by the belief that caused it.</p>
+
+<p>The repositories are <a href="https://github.com/outline/outline">outline</a>, <a href="https://github.com/immich-app/immich">immich</a>, <a href="https://github.com/documenso/documenso">documenso</a> and <a href="https://github.com/netbox-community/netbox">netbox</a> &mdash; about 11,000 files across TypeScript, Python, Go, Rust, Ruby and Dart. Nothing here is hypothetical: every false finding below was produced, diagnosed, and then turned into a regression test.</p>
+
+<h2>98 &mdash; "a variable nothing reads is dead config"</h2>
+<p>The single largest class. A GitHub Actions workflow sets <code>BOT_NAME</code> under <code>env:</code>, and no source file mentions it. Dead, surely. Except the next <code>run:</code> step says <code>echo "$BOT_NAME"</code>, and one of them pipes it through a jq program that reads <code>env.BOT_NAME</code>.</p>
+<p>The fix is not a bigger grep. It is noticing that evidence is <b>asymmetric</b>: a bare <code>$FOO</code> in a shell line is far too weak to prove that something is <i>required</i> &mdash; it may be a typo, or optional, or someone else's variable &mdash; but it is entirely strong enough to prove that something is <i>not dead</i>. Those two questions deserve different standards of proof, and conflating them is what makes a tool noisy.</p>
+
+<h2>31 &mdash; "if the example file does not mention it, it is undocumented"</h2>
+<p>outline declares its settings in a validated class. The field <i>is</i> the documentation: name, type, whether it is optional, often a comment. Reporting each one as "read but never declared" is telling the author that their own declaration does not count.</p>
+<p>What remains true is narrower and more useful: the variable is absent from <code>.env.sample</code>, so a developer following the project's own setup instructions never learns it exists. That is a documentation gap, with a different fix, and it belongs in a different section of the report.</p>
+
+<h2>23 &mdash; "the tests read it, so it must be configured"</h2>
+<p>A test that does <code>process.env.STRIPE_KEY = 'sk_test_x'</code> two lines before reading it is not telling you about your deployment. Neither is <code>patch.dict(os.environ, {...})</code>. Code that sets a variable and then reads it is self-contained, and quoting it back as a configuration requirement is noise.</p>
+
+<h2>11 &mdash; "this folder is called client, so it ships to browsers"</h2>
+<p>The "secret in the bundle" finding is one of the genuinely valuable ones: a <code>NEXT_PUBLIC_</code> variable holding something sensitive really is downloadable by every visitor. But deciding what is browser code by directory name does not survive contact with real repositories. documenso keeps its job-queue SDK in <code>packages/lib/jobs/client/</code>, where <i>client</i> means a client of Redis. Seven server-only variables were reported as published secrets.</p>
+<p>The test has to be evidence in the file itself &mdash; a component file extension, or an explicit <code>"use client"</code> &mdash; not a word in a path.</p>
+
+<h2>10 &mdash; "the validator ends at the end of the line"</h2>
+<p>A schema field written as <code>FOO: z.string()</code> on one line and <code>.optional()</code> on the next is optional. Measuring the validator chain to the end of its first line marks ten optional fields as required. Measuring to the next schema key fixes it. A variant of the same mistake: a decorator check that looked three lines up and found the <i>neighbouring</i> field's <code>@IsNotEmpty()</code>.</p>
+
+<h2>7 &mdash; "variables appear as <code>process.env.NAME</code>"</h2>
+<p>immich keys a zod object by variable name &mdash; <code>IMMICH_BUILD_IMAGE: z.string().optional()</code> &mdash; and never writes those names anywhere else. To a scanner looking for property access, every build-metadata variable in the project simply does not exist, so all of them look dead. Sometimes the validator is a named constant defined fifty lines earlier, which has to be resolved too.</p>
+
+<h2>4 &mdash; "every key in this config file is a variable"</h2>
+<p>Heroku's <code>app.json</code> nests variables under an <code>env</code> object, each with its own <code>description</code>, <code>required</code>, <code>generator</code> and <code>value</code>. Flatten it carelessly and the tool starts reporting that your application needs an environment variable called <code>description</code>. The same trick turned turbo.json's task keys into variables.</p>
+
+<h2>2 &mdash; "capitalised identifiers are environment variables"</h2>
+<p><code>SAD</code> and <code>SCAL</code> are fields of a document-signing protocol in documenso. They are capitalised because the specification capitalises them. A schema whose keys are mostly ordinary camelCase is not an environment schema, whatever two of its fields look like.</p>
+
+<h2>1 &mdash; "a subscript is a read"</h2>
+<p><code>env["MACHINE_LEARNING_DEVICE_ID"] = value</code> is an assignment. Counting it as a read means reporting that the program requires a variable it is in the middle of setting itself. One line of fix: require a load context, not a store.</p>
+
+<h2>What was left</h2>
+<p>24 findings, checked by hand against each repository. Three worth repeating:</p>
+<ul>
+<li>outline's <code>.env.sample</code> documents <code>SMTP_SERVICE</code>, <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code> and <code>SMTP_FROM_EMAIL</code> &mdash; but not <code>SMTP_HOST</code> or <code>SMTP_PORT</code>, which the server reads and Heroku's <code>app.json</code> declares. Configure outline from its own sample file and you cannot set the mail host.</li>
+<li>immich's <code>build-mobile.yml</code> sets <code>API_KEY_ISSUER_ID</code>. The Fastfile reads <code>APP_STORE_CONNECT_API_KEY_ISSUER_ID</code>. Nothing reads the name the workflow sets.</li>
+<li>netbox produces <b>nothing at all</b>, which is the result that matters most. A tool that cannot stay silent on a healthy repository is a tool you stop opening.</li>
+</ul>
+
+<h2>The one distinction worth stealing</h2>
+<p>If you take a single idea from this: in JavaScript, a missing environment variable is <code>undefined</code>. It is not an exception. <code>os.environ["X"]</code> raises; <code>process.env.X</code> shrugs and returns nothing, and your application starts anyway with the integration quietly switched off.</p>
+<p>So "has no default" and "is required" are different claims. Treating them as one put 77 variables on outline's must-be-set-before-boot list. The true number is one.</p>
+
+<p><a class="cta" href="env-xray.html">See the four reports, and the tool</a></p>
+<footer>Counts and findings are from runs on 4 December 2026 against the four repositories named above. <a href="index.html">Repo X-Ray</a> &middot; <a href="env-xray.html">env-xray</a></footer>
+</div></body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>env-xray - the config that stops your repo running anywhere else</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--line:#262b35;--ink:#e9ebf0;--muted:#99a2b2;--accent:#7aa2f7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:31px;margin:0 0 8px;letter-spacing:-.015em}
+h2{font-size:18px;margin:36px 0 10px}
+p{margin:10px 0}
+a{color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);margin:0 0 20px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px ui-monospace,Menlo,Consolas,monospace}
+code{font:13px ui-monospace,Menlo,Consolas,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;text-decoration:none;color:inherit;display:block}
+.card b{display:block;font-size:16px;margin-bottom:3px}
+.card span{color:var(--muted);font-size:13.5px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 18px;margin:8px 0}
+ul{padding-left:20px}li{margin:5px 0}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style></head><body><div class="wrap">
+
+<h1>env-xray</h1>
+<p class="lede">It runs on your machine. The question is whether it runs on anyone else's.</p>
+<pre>python3 env-xray.py ~/work/their-codebase --open</pre>
+
+<h2>See what it produces, before you buy anything</h2>
+<p>Four real reports for projects you can check yourself. Nothing was executed to produce them &mdash; the tool read the files, and that is all.</p>
+<div class="cards">
+  <a class="card" href="env-netbox.html"><b>netbox</b><span>2,326 files, <b>no findings at all</b> &mdash; a clean repository has to come back empty, or the tool is useless</span></a>
+  <a class="card" href="env-outline.html"><b>outline</b><span>one variable must be set before it starts, not the 77 a naive scan reports; <code>SMTP_HOST</code> is read but missing from <code>.env.sample</code></span></a>
+  <a class="card" href="env-immich.html"><b>immich</b><span>a workflow sets <code>API_KEY_ISSUER_ID</code>; fastlane reads a different name. Nothing reads what the workflow sets</span></a>
+  <a class="card" href="env-documenso.html"><b>documenso</b><span>exactly 5 variables stop the program &mdash; its 5 <code>requireEnv()</code> call sites, found without being told</span></a>
+</div>
+
+<h2>What it answers</h2>
+<ul>
+<li><b>What must be set before it starts?</b> Only the reads that genuinely raise, plus compose substitutions with no default.</li>
+<li><b>What fails quietly instead?</b> In JavaScript a missing variable is <code>undefined</code>, not an error. The process starts, the feature is off, nobody notices.</li>
+<li><b>What did the example file forget?</b> The variables a developer following your own instructions would never set.</li>
+<li><b>What does CI never set</b> that the tests read?</li>
+<li><b>Which secrets are you publishing?</b> A <code>NEXT_PUBLIC_</code> or <code>VITE_</code> variable whose name says secret is in the bundle every visitor downloads.</li>
+<li><b>What is declared and read by nothing</b> &mdash; config that looks like a working control and is not.</li>
+</ul>
+
+<h2>Why the findings are worth reading</h2>
+<p>The first run of this tool, across the four repositories above, produced <b>239 findings</b>. It now produces <b>24</b>. Every one of the 215 that disappeared was a false alarm traced to a specific wrong assumption.</p>
+<p><a href="why-env-linters-cry-wolf.html"><b>Why environment-variable linters cry wolf</b></a> &mdash; all 215, grouped by the belief that caused them, with the real code that proved each one wrong. It is the most useful thing on this page even if you never buy anything.</p>
+<p>The reason a grep cannot do this: almost nobody writes <code>process.env.SMTP_HOST</code> where you can find it. outline exports <code>withFileSecrets(process.env)</code> and reads <code>environment.SMTP_HOST</code> everywhere &mdash; 14 literal reads, about 100 real ones. documenso has <code>env(name)</code>, which returns undefined, and <code>requireEnv(name)</code>, which throws; telling those apart is the whole difference between "must be set" and "quietly empty". immich keys a zod schema by variable name and never writes the names again.</p>
+
+<h2>It never runs your code</h2>
+<p>No import, no install, no build, no network, and it never reads a value off your machine. That is what makes it safe to point at a repository you were handed five minutes ago.</p>
+<p><a class="cta" href="https://appenable.gumroad.com/l/ifsxim">Get env-xray - $39</a></p>
+<p style="color:var(--muted);font-size:14px">Reads Python, JavaScript/TypeScript, Go, Rust, Ruby, PHP, Java, C#, Elixir, Dart and shell; env files, compose, Dockerfiles, GitHub Actions, GitLab CI, Kubernetes, fly.toml, render.yaml, vercel.json, app.json and prisma. One file, Python 3.9+, no dependencies. One developer, every repository you work on, client work included.</p>
+
+<footer>Measurements are the tool's own, taken on 4 December 2026 against the four repositories linked above. Also by the same author: <a href="index.html">Repo X-Ray</a>, for reading a codebase you do not know.</footer>
+</div></body></html>
