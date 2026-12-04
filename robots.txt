@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alexenabled.github.io/repo-xray-samples/sitemap.xml

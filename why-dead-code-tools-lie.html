@@ -1,7 +1,18 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Every false finding a dead-code and dependency analyser produced on five open-source repositories, and what each one actually was.">
+<link rel="canonical" href="https://alexenabled.github.io/repo-xray-samples/why-dead-code-tools-lie.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Repo X-Ray &amp; env-xray">
+<meta property="og:title" content="Fifteen ways a static analyser lies to you">
+<meta property="og:description" content="Every false finding a dead-code and dependency analyser produced on five open-source repositories, and what each one actually was.">
+<meta property="og:url" content="https://alexenabled.github.io/repo-xray-samples/why-dead-code-tools-lie.html">
+<meta property="og:image" content="https://alexenabled.github.io/repo-xray-samples/og-repo-xray.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fifteen ways a static analyser lies to you">
+<meta name="twitter:description" content="Every false finding a dead-code and dependency analyser produced on five open-source repositories, and what each one actually was.">
+<meta name="twitter:image" content="https://alexenabled.github.io/repo-xray-samples/og-repo-xray.png">
 <title>Fifteen ways a static analyser lies to you</title>
-<meta name="description" content="Every false finding a codebase reader gave on requests, flask, express and a real in-house monorepo - and what each one turned out to be.">
 <style>
 :root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0;--warn:#b4690e}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--line:#262b35;--ink:#e9ebf0;--muted:#99a2b2;--accent:#7aa2f7;--warn:#e0a84a}}
