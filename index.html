@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repo X-Ray - read a codebase you don't know</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--line:#262b35;--ink:#e9ebf0;--muted:#99a2b2;--accent:#7aa2f7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:31px;margin:0 0 8px;letter-spacing:-.015em}
+h2{font-size:18px;margin:36px 0 10px}
+p{margin:10px 0}
+a{color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);margin:0 0 20px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px ui-monospace,Menlo,Consolas,monospace}
+code{font:13px ui-monospace,Menlo,Consolas,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;text-decoration:none;color:inherit;display:block}
+.card b{display:block;font-size:16px;margin-bottom:3px}
+.card span{color:var(--muted);font-size:13.5px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 18px;margin:8px 0}
+ul{padding-left:20px}li{margin:5px 0}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style></head><body><div class="wrap">
+<h1>Repo X-Ray</h1>
+<p class="lede">You have just been handed a codebase you do not know. One command, one HTML page, under a second.</p>
+<pre>repo-xray ~/work/their-codebase --open</pre>
+<h2>See what it produces, before you buy anything</h2>
+<p>Three real reports for three repositories you already know. Nothing was executed to produce them - the tool read the files and <code>git log</code>.</p>
+<div class="cards">
+  <a class="card" href="requests.html"><b>requests</b><span>12,000 lines of Python, 6,500 commits</span></a>
+  <a class="card" href="flask.html"><b>flask</b><span>18,000 lines, 16 years of history</span></a>
+  <a class="card" href="express.html"><b>express</b><span>21,000 lines of JavaScript</span></a>
+</div>
+<h2>What it answers</h2>
+<ul>
+<li><b>How do I run this?</b> Entry points, npm scripts, make targets, Dockerfile commands, CI steps - including the ones in subfolders.</li>
+<li><b>What is load-bearing?</b> The modules everything else imports.</li>
+<li><b>Where is the risk?</b> Churn multiplied by size, with who wrote each file and whether a test reaches it.</li>
+<li><b>What can the tests not even see?</b> Modules no test imports, directly or indirectly.</li>
+<li><b>What breaks in CI but works here?</b> Imports in no manifest, separated from the ones only docs and tests need.</li>
+</ul>
+<h2>Why the findings are worth reading</h2>
+<p>Dead-code tools fail the same way: confidently wrong, you check three findings, all three are fine, and you never open the tool again.</p>
+<p>On the three repositories above it reports <b>no missing production dependencies</b>, because there are none. It knows that an import inside <code>try: / except ImportError:</code> is optional by design, that <code>node:path</code> is a builtin, that a package imported only from <code>docs/</code> is a dev dependency, that config files and <code>scripts/</code> tools are run rather than imported, and that <code>import.meta.glob('./*.tsx')</code> really does load those files. Where code is loaded from a variable it cannot resolve, the report says the dead-code list cannot be trusted rather than guessing.</p>
+<h2>It never runs your code</h2>
+<p>No import, no install, no test run, no network. It will not even read per-file history on a partial clone, because that would quietly download every missing file.</p>
+<p><a class="cta" href="https://appenable.gumroad.com/l/aiblnz">Get Repo X-Ray - $39</a></p>
+<p style="color:var(--muted);font-size:14px">Python 3.10+, no dependencies. One developer, every repository you work on, client work included.</p>
+<footer>The sample reports above have author names replaced with Author A, B, C - that is the tool's <code>--anonymise</code> flag, meant for reports that leave your team. Measurements are the tool's own, taken on 4 December 2026.</footer>
+</div></body></html>

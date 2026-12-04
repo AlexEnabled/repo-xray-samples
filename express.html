@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>express  ·  github.com/expressjs/express - Repo X-Ray</title><style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0;
+--warn:#b4690e;--bad:#b3261e;--good:#146c43;--chip:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--line:#262b35;--ink:#e9ebf0;
+--muted:#99a2b2;--accent:#7aa2f7;--warn:#e0a84a;--bad:#f08a80;--good:#7ddc9a;--chip:#1d212a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,-apple-system,
+"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:34px 20px 72px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.015em}
+h2{font-size:17px;margin:34px 0 10px;letter-spacing:-.01em;scroll-margin-top:12px}
+h3{font-size:14px;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+p{margin:8px 0}
+a{color:var(--accent)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px;
+overflow-x:auto;margin:10px 0}
+.lede{color:var(--muted);font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.stat .n{font-size:23px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:12px;margin-top:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.bar{height:6px;background:var(--chip);border-radius:4px;overflow:hidden;min-width:60px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.pill{display:inline-block;background:var(--chip);color:var(--muted);border-radius:999px;
+padding:1px 9px;font-size:11.5px;margin-right:5px;white-space:nowrap}
+.pill.bad{background:rgba(179,38,30,.13);color:var(--bad)}
+.pill.warn{background:rgba(180,105,14,.14);color:var(--warn)}
+.pill.good{background:rgba(20,108,67,.14);color:var(--good)}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+ul{padding-left:19px;margin:8px 0}li{margin:3px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.toc a{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;
+text-decoration:none;font-size:12.5px;color:var(--ink)}
+.caveat{border-left:3px solid var(--warn);padding:8px 12px;background:var(--panel);
+border-radius:0 8px 8px 0;margin:10px 0;font-size:13.5px}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media print{body{background:#fff}.toc{display:none}.card,.stat{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<p class="muted small">Repo X-Ray &middot; 04 December 2026, 02:25
+ &middot; read in 1.1s &middot; nothing was executed</p>
+<h1>express  ·  github.com/expressjs/express</h1>
+<p class="lede mono"></p>
+<div class="toc"><a href="#run">How to run it</a><a href="#map">What the code is</a><a href="#risk">Where the risk is</a><a href="#blind">What the tests cannot see</a><a href="#weight">Dead weight</a><a href="#deps">Dependencies</a><a href="#secrets">Secrets</a><a href="#method">Method and limits</a></div>
+<div class="grid">
+<div class="stat"><div class="n">21,862</div><div class="l">lines of code</div></div>
+<div class="stat"><div class="n">50</div><div class="l">source files</div></div>
+<div class="stat"><div class="n">89</div><div class="l">test files</div></div>
+<div class="stat"><div class="n">86%</div><div class="l">modules a test can reach</div></div>
+<div class="stat"><div class="n">4,000</div><div class="l">commits read</div></div>
+<div class="stat"><div class="n">31 days ago</div><div class="l">last commit</div></div>
+</div>
+<h2 id="run">How to run it</h2>
+<h3>npm scripts</h3>
+<ul><li><span class="mono">npm run lint   # eslint .</span> <span class="muted small">package.json</span></li><li><span class="mono">npm run lint:fix   # eslint . --fix</span> <span class="muted small">package.json</span></li><li><span class="mono">npm run test   # mocha --require test/support/env --reporter spec --check-lea</span> <span class="muted small">package.json</span></li><li><span class="mono">npm run test-ci   # nyc --exclude examples --exclude test --exclude benchmarks -</span> <span class="muted small">package.json</span></li><li><span class="mono">npm run test-cov   # nyc --exclude examples --exclude test --exclude benchmarks -</span> <span class="muted small">package.json</span></li><li><span class="mono">npm run test-tap   # mocha --require test/support/env --reporter tap --check-leak</span> <span class="muted small">package.json</span></li></ul>
+<h3>CI steps</h3>
+<ul><li><span class="mono">npm install --ignore-scripts --include=dev</span> <span class="muted small">.github/workflows/ci.yml</span></li><li><span class="mono">npm run lint</span> <span class="muted small">.github/workflows/ci.yml</span></li><li><span class="mono">npm config set loglevel error</span> <span class="muted small">.github/workflows/ci.yml</span></li><li><span class="mono">npm install</span> <span class="muted small">.github/workflows/ci.yml</span></li><li><span class="mono">npm run test-ci</span> <span class="muted small">.github/workflows/ci.yml</span></li><li><span class="mono">npm config set loglevel error</span> <span class="muted small">.github/workflows/legacy.yml</span></li><li><span class="mono">npm install</span> <span class="muted small">.github/workflows/legacy.yml</span></li><li><span class="mono">npm run test-ci</span> <span class="muted small">.github/workflows/legacy.yml</span></li><li><span class="mono">npm install -g npm@latest</span> <span class="muted small">.github/workflows/npm-publish.yml</span></li><li><span class="mono">npm stage publish --tag &quot;$NPM_DIST_TAG&quot;</span> <span class="muted small">.github/workflows/npm-publish.yml</span></li></ul>
+<h2 id="map">What the code is</h2>
+<table><thead><tr><th>Language</th><th>Files</th><th>Lines</th><th></th></tr></thead><tbody><tr><td class="">JavaScript</td><td class="n">139</td><td class="n">21,862</td><td class=""><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td class="">HTML</td><td class="n">8</td><td class="n">46</td><td class=""><div class="bar"><i style="width:0%"></i></div></td></tr><tr><td class="">CSS</td><td class="n">4</td><td class="n">45</td><td class=""><div class="bar"><i style="width:0%"></i></div></td></tr></tbody></table>
+<h3>The modules everything else leans on</h3>
+<p class="small muted">Imported by the most files. Read these first: they are the load-bearing walls, and a change here reaches furthest.</p>
+<table><thead><tr><th>Module</th><th>Imported by</th><th>Lines</th><th>A test reaches it</th></tr></thead><tbody><tr><td class=""><span class="mono">test/support/utils.js</span></td><td class="n">10</td><td class="n">86</td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">lib/utils.js</span></td><td class="n">7</td><td class="n">271</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">lib/express.js</span></td><td class="n">4</td><td class="n">81</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">examples/mvc/db.js</span></td><td class="n">3</td><td class="n">16</td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">examples/ejs/index.js</span></td><td class="n">3</td><td class="n">57</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">examples/content-negotiation/db.js</span></td><td class="n">2</td><td class="n">9</td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">examples/session/redis.js</span></td><td class="n">2</td><td class="n">39</td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">lib/view.js</span></td><td class="n">2</td><td class="n">205</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">test/support/tmpl.js</span></td><td class="n">2</td><td class="n">36</td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">examples/multi-router/controllers/api_v2.js</span></td><td class="n">1</td><td class="n">15</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">examples/multi-router/controllers/api_v1.js</span></td><td class="n">1</td><td class="n">15</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">examples/mvc/lib/boot.js</span></td><td class="n">1</td><td class="n">83</td><td class=""><span class="pill good">yes</span></td></tr></tbody></table>
+<h2 id="risk">Where the risk is</h2>
+<p class="small muted">Churn multiplied by size. A big file that never changes is usually fine; a big file that changes constantly is where the bugs and the arguments live.</p>
+<table><thead><tr><th>File</th><th>Commits</th><th>Lines</th><th>Mostly written by</th><th>Tested</th></tr></thead><tbody><tr><td class=""><span class="mono">lib/response.js</span></td><td class="n">397</td><td class="n">1,050</td><td class="">Author A <span class="muted">31%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">lib/application.js</span></td><td class="n">179</td><td class="n">631</td><td class="">Author A <span class="muted">28%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">lib/request.js</span></td><td class="n">178</td><td class="n">527</td><td class="">Author C <span class="muted">42%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">lib/utils.js</span></td><td class="n">107</td><td class="n">271</td><td class="">Author B <span class="muted">23%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">lib/view.js</span></td><td class="n">104</td><td class="n">205</td><td class="">Author A <span class="muted">82%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">lib/express.js</span></td><td class="n">122</td><td class="n">81</td><td class="">Author A <span class="muted">45%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">examples/mvc/index.js</span></td><td class="n">23</td><td class="n">95</td><td class="">Author B <span class="muted">39%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">examples/web-service/index.js</span></td><td class="n">16</td><td class="n">117</td><td class="">Author B <span class="muted">44%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">examples/error-pages/index.js</span></td><td class="n">15</td><td class="n">103</td><td class="">Author B <span class="muted">33%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">examples/view-locals/index.js</span></td><td class="n">12</td><td class="n">155</td><td class="">Author C <span class="muted">42%</span></td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">examples/mvc/lib/boot.js</span></td><td class="n">13</td><td class="n">83</td><td class="">Author C <span class="muted">38%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">examples/auth/index.js</span></td><td class="n">10</td><td class="n">134</td><td class="">Author B <span class="muted">50%</span></td><td class=""><span class="pill good">yes</span></td></tr></tbody></table>
+<p class="small muted">The busiest test file is <span class="mono">test/app.router.js</span> (92 commits) - kept out of the table above so the code that ships comes first.</p>
+<div class="caveat"><b>Bus factor.</b> 1 of the files above were written almost entirely by one person (80% or more of the commits that touched them). If that person is not available, these are the files that will hurt.</div>
+<p class="small"><b>Active in the last 90 days:</b> Author E (8), Author 49 (2), Author H (2), Author 50 (1), Author 95 (1), Author 96 (1)</p>
+<p class="small muted">History read: 4,000 commits, 16 years ago to 31 days ago. Top committer overall: Author A <span class='muted'>35%</span>.</p>
+<h2 id="blind">What the tests cannot see</h2>
+<p>6 of 7 shipped modules are reachable from a test file by import (86%). <div class="bar"><i style="width:86%"></i></div></p>
+<p class="small muted">25 further files under examples, docs, scripts or benchmarks are not test-reachable either. They are counted apart from the number above, because demo code dragging a healthy repository down tells you nothing.</p>
+<p class="small muted">Reachable means a test imports it, directly or through another module. It is the floor, not coverage: a module can be reachable and still have none of its behaviour exercised. The modules below are the other case - nothing a test loads can even see them, so a green suite says nothing about them.</p>
+<ul><li><span class="mono">index.js</span></li></ul>
+<h2 id="weight">Dead weight</h2>
+<p class="pill good">Nothing unreachable found.</p>
+<h3>8 TODO / FIXME / HACK markers</h3>
+<table><thead><tr><th>File</th><th>Count</th></tr></thead><tbody><tr><td class=""><span class="mono">History.md</span></td><td class="n">7</td></tr><tr><td class=""><span class="mono">Readme.md</span></td><td class="n">1</td></tr></tbody></table>
+<h2 id="deps">Dependencies</h2>
+<p class="small">Read from <span class="mono">package.json</span>.</p>
+<h3>Declared but never imported</h3>
+<p class="small muted">Dead weight in the install, or a tool that is run rather than imported (formatters, type stubs, test plugins). Check before removing.</p>
+<p><span class="pill">ejs</span> <span class="pill">eslint</span> <span class="pill">hbs</span> <span class="pill">mocha</span> <span class="pill">nyc</span> <span class="pill">vhost</span></p>
+<h3>Missing, but only for tests, docs or examples</h3>
+<p class="small muted">Nothing in the shipped code imports these, so an install will not break - but a fresh contributor running the tests or building the docs will hit them.</p>
+<p><span class="pill warn">async_hooks</span></p>
+<h2 id="secrets">Secrets</h2>
+<p class="pill good">No committed credentials matched the patterns checked.</p><p class="small muted">Patterns covered: AWS keys, private key blocks, GitHub, Slack, Stripe, Google, OpenAI and Anthropic keys, JSON web tokens, and passwords assigned in code. A secret in a format not listed here would not be found, and this does not read the git history.</p>
+<h2 id="method">Method and limits</h2><div class="card small">
+<ul><li><b>Nothing was executed.</b> No import, no install, no test run. Every finding comes from reading the files and the git log.</li><li><b>What was read:</b> 213 files listed by <span class="mono">git ls-files</span>, 0 binary files skipped.</li><li><b>Imports are static.</b> A module loaded from a variable name is invisible; literal globs and module paths are resolved and counted.</li><li><b>Churn is not blame.</b> A file changing often can mean it is central, not that it is bad.</li><li><b>Reachable is not covered.</b> This measures what the tests can see, which is the floor beneath coverage, not a substitute for it.</li></ul></div>
+<footer>Generated by Repo X-Ray. 213 files read in 1.1s. Nothing in this report left your machine.</footer>
+</div></body></html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>requests  ·  github.com/psf/requests - Repo X-Ray</title><style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0;
+--warn:#b4690e;--bad:#b3261e;--good:#146c43;--chip:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--line:#262b35;--ink:#e9ebf0;
+--muted:#99a2b2;--accent:#7aa2f7;--warn:#e0a84a;--bad:#f08a80;--good:#7ddc9a;--chip:#1d212a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,-apple-system,
+"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:34px 20px 72px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.015em}
+h2{font-size:17px;margin:34px 0 10px;letter-spacing:-.01em;scroll-margin-top:12px}
+h3{font-size:14px;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+p{margin:8px 0}
+a{color:var(--accent)}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px;
+overflow-x:auto;margin:10px 0}
+.lede{color:var(--muted);font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.stat .n{font-size:23px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:12px;margin-top:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.bar{height:6px;background:var(--chip);border-radius:4px;overflow:hidden;min-width:60px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.pill{display:inline-block;background:var(--chip);color:var(--muted);border-radius:999px;
+padding:1px 9px;font-size:11.5px;margin-right:5px;white-space:nowrap}
+.pill.bad{background:rgba(179,38,30,.13);color:var(--bad)}
+.pill.warn{background:rgba(180,105,14,.14);color:var(--warn)}
+.pill.good{background:rgba(20,108,67,.14);color:var(--good)}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+ul{padding-left:19px;margin:8px 0}li{margin:3px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.toc a{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;
+text-decoration:none;font-size:12.5px;color:var(--ink)}
+.caveat{border-left:3px solid var(--warn);padding:8px 12px;background:var(--panel);
+border-radius:0 8px 8px 0;margin:10px 0;font-size:13.5px}
+footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media print{body{background:#fff}.toc{display:none}.card,.stat{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<p class="muted small">Repo X-Ray &middot; 04 December 2026, 02:25
+ &middot; read in 1.0s &middot; nothing was executed</p>
+<h1>requests  ·  github.com/psf/requests</h1>
+<p class="lede mono"></p>
+<div class="toc"><a href="#run">How to run it</a><a href="#map">What the code is</a><a href="#risk">Where the risk is</a><a href="#blind">What the tests cannot see</a><a href="#weight">Dead weight</a><a href="#deps">Dependencies</a><a href="#secrets">Secrets</a><a href="#method">Method and limits</a></div>
+<div class="grid">
+<div class="stat"><div class="n">12,032</div><div class="l">lines of code</div></div>
+<div class="stat"><div class="n">22</div><div class="l">source files</div></div>
+<div class="stat"><div class="n">15</div><div class="l">test files</div></div>
+<div class="stat"><div class="n">95%</div><div class="l">modules a test can reach</div></div>
+<div class="stat"><div class="n">4,000</div><div class="l">commits read</div></div>
+<div class="stat"><div class="n">today</div><div class="l">last commit</div></div>
+</div>
+<h2 id="run">How to run it</h2>
+<h3>make targets</h3>
+<ul><li><span class="mono">make init</span> <span class="muted small">Makefile</span></li><li><span class="mono">make test</span> <span class="muted small">Makefile</span></li><li><span class="mono">make ci</span> <span class="muted small">Makefile</span></li><li><span class="mono">make test-readme</span> <span class="muted small">Makefile</span></li><li><span class="mono">make coverage</span> <span class="muted small">Makefile</span></li><li><span class="mono">make publish</span> <span class="muted small">Makefile</span></li><li><span class="mono">make docs</span> <span class="muted small">Makefile</span></li><li><span class="mono">make help</span> <span class="muted small">docs/Makefile</span></li><li><span class="mono">make clean</span> <span class="muted small">docs/Makefile</span></li><li><span class="mono">make html</span> <span class="muted small">docs/Makefile</span></li><li><span class="mono">make dirhtml</span> <span class="muted small">docs/Makefile</span></li><li><span class="mono">make singlehtml</span> <span class="muted small">docs/Makefile</span></li></ul>
+<p class="muted small">and 21 more.</p>
+<h3>CI step</h3>
+<ul><li><span class="mono">python -m pip install build==1.4.0</span> <span class="muted small">.github/workflows/publish.yml</span></li></ul>
+<h3>runnable scripts</h3>
+<ul><li><span class="mono">python src/requests/certs.py</span> </li><li><span class="mono">python src/requests/help.py</span> </li></ul>
+<h2 id="map">What the code is</h2>
+<table><thead><tr><th>Language</th><th>Files</th><th>Lines</th><th></th></tr></thead><tbody><tr><td class="">Python</td><td class="n">37</td><td class="n">12,032</td><td class=""><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td class="">HTML</td><td class="n">1</td><td class="n">33</td><td class=""><div class="bar"><i style="width:0%"></i></div></td></tr><tr><td class="">CSS</td><td class="n">1</td><td class="n">12</td><td class=""><div class="bar"><i style="width:0%"></i></div></td></tr></tbody></table>
+<h3>The modules everything else leans on</h3>
+<p class="small muted">Imported by the most files. Read these first: they are the load-bearing walls, and a change here reaches furthest.</p>
+<table><thead><tr><th>Module</th><th>Imported by</th><th>Lines</th><th>A test reaches it</th></tr></thead><tbody><tr><td class=""><span class="mono">src/requests/__init__.py</span></td><td class="n">14</td><td class="n">219</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/compat.py</span></td><td class="n">14</td><td class="n">115</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/models.py</span></td><td class="n">11</td><td class="n">1,184</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/structures.py</span></td><td class="n">9</td><td class="n">130</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/cookies.py</span></td><td class="n">9</td><td class="n">625</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/exceptions.py</span></td><td class="n">7</td><td class="n">162</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/_types.py</span></td><td class="n">7</td><td class="n">188</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/utils.py</span></td><td class="n">6</td><td class="n">1,155</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/_internal_utils.py</span></td><td class="n">6</td><td class="n">51</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/auth.py</span></td><td class="n">5</td><td class="n">354</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/__version__.py</span></td><td class="n">4</td><td class="n">14</td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/adapters.py</span></td><td class="n">4</td><td class="n">748</td><td class=""><span class="pill good">yes</span></td></tr></tbody></table>
+<h2 id="risk">Where the risk is</h2>
+<p class="small muted">Churn multiplied by size. A big file that never changes is usually fine; a big file that changes constantly is where the bugs and the arguments live.</p>
+<table><thead><tr><th>File</th><th>Commits</th><th>Lines</th><th>Mostly written by</th><th>Tested</th></tr></thead><tbody><tr><td class=""><span class="mono">src/requests/utils.py</span></td><td class="n">18</td><td class="n">1,155</td><td class="">Author C <span class="muted">61%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">docs/conf.py</span></td><td class="n">31</td><td class="n">385</td><td class="">Author A <span class="muted">48%</span></td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">src/requests/models.py</span></td><td class="n">17</td><td class="n">1,184</td><td class="">Author C <span class="muted">41%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/adapters.py</span></td><td class="n">17</td><td class="n">748</td><td class="">Author C <span class="muted">47%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">setup.py</span></td><td class="n">154</td><td class="n">9</td><td class="">Author A <span class="muted">37%</span></td><td class=""><span class="pill bad">no</span></td></tr><tr><td class=""><span class="mono">src/requests/sessions.py</span></td><td class="n">10</td><td class="n">920</td><td class="">Author C <span class="muted">50%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/__init__.py</span></td><td class="n">8</td><td class="n">219</td><td class="">Author C <span class="muted">38%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/_types.py</span></td><td class="n">7</td><td class="n">188</td><td class="">Author C <span class="muted">86%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/auth.py</span></td><td class="n">4</td><td class="n">354</td><td class="">Author C <span class="muted">75%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/compat.py</span></td><td class="n">6</td><td class="n">115</td><td class="">Author C <span class="muted">67%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/cookies.py</span></td><td class="n">2</td><td class="n">625</td><td class="">Author 107 <span class="muted">50%</span></td><td class=""><span class="pill good">yes</span></td></tr><tr><td class=""><span class="mono">src/requests/__version__.py</span></td><td class="n">13</td><td class="n">14</td><td class="">Author C <span class="muted">92%</span></td><td class=""><span class="pill good">yes</span></td></tr></tbody></table>
+<p class="small muted">The busiest test file is <span class="mono">tests/test_requests.py</span> (254 commits) - kept out of the table above so the code that ships comes first.</p>
+<div class="caveat"><b>Bus factor.</b> 2 of the files above were written almost entirely by one person (80% or more of the commits that touched them). If that person is not available, these are the files that will hurt.</div>
+<p class="small"><b>Active in the last 90 days:</b> Author E (3)</p>
+<p class="small muted">History read: 4,000 commits, 15 years ago to today. Top committer overall: Author A <span class='muted'>37%</span>.</p>
+<h2 id="blind">What the tests cannot see</h2>
+<p>19 of 20 shipped modules are reachable from a test file by import (95%). <div class="bar"><i style="width:95%"></i></div></p>
+<p class="small muted">2 further files under examples, docs, scripts or benchmarks are not test-reachable either. They are counted apart from the number above, because demo code dragging a healthy repository down tells you nothing.</p>
+<p class="small muted">Reachable means a test imports it, directly or through another module. It is the floor, not coverage: a module can be reachable and still have none of its behaviour exercised. The modules below are the other case - nothing a test loads can even see them, so a green suite says nothing about them.</p>
+<ul><li><span class="mono">setup.py</span></li></ul>
+<h2 id="weight">Dead weight</h2>
+<div class="caveat"><b>Read this list with care.</b> This repository loads code at runtime in 26 places where the target is a variable, so a reader like this one cannot know what they load. 0 files were rescued from the list below by resolving the literal globs and module paths that could be resolved.</div>
+<p class="pill good">Nothing unreachable found.</p>
+<h3>Longest functions</h3>
+<table><thead><tr><th>Function</th><th>File</th><th>Lines</th></tr></thead><tbody><tr><td class=""><span class="mono">resolve_redirects</span></td><td class=""><span class="mono">src/requests/sessions.py</span><span class="muted">:186</span></td><td class="n">122</td></tr><tr><td class=""><span class="mono">send</span></td><td class=""><span class="mono">src/requests/adapters.py</span><span class="muted">:634</span></td><td class="n">115</td></tr><tr><td class=""><span class="mono">build_digest_header</span></td><td class=""><span class="mono">src/requests/auth.py</span><span class="muted">:157</span></td><td class="n">110</td></tr><tr><td class=""><span class="mono">request</span></td><td class=""><span class="mono">src/requests/sessions.py</span><span class="muted">:557</span></td><td class="n">97</td></tr><tr><td class=""><span class="mono">prepare_url</span></td><td class=""><span class="mono">src/requests/models.py</span><span class="muted">:483</span></td><td class="n">81</td></tr><tr><td class=""><span class="mono">send</span></td><td class=""><span class="mono">src/requests/sessions.py</span><span class="muted">:752</span></td><td class="n">78</td></tr><tr><td class=""><span class="mono">prepare_body</span></td><td class=""><span class="mono">src/requests/models.py</span><span class="muted">:576</span></td><td class="n">77</td></tr><tr><td class=""><span class="mono">_encode_files</span></td><td class=""><span class="mono">src/requests/models.py</span><span class="muted">:183</span></td><td class="n">69</td></tr></tbody></table>
+<h3>52 TODO / FIXME / HACK markers</h3>
+<table><thead><tr><th>File</th><th>Count</th></tr></thead><tbody><tr><td class=""><span class="mono">HISTORY.md</span></td><td class="n">18</td></tr><tr><td class=""><span class="mono">.github/CONTRIBUTING.md</span></td><td class="n">6</td></tr><tr><td class=""><span class="mono">docs/dev/contributing.rst</span></td><td class="n">5</td></tr><tr><td class=""><span class="mono">docs/community/release-process.rst</span></td><td class="n">3</td></tr><tr><td class=""><span class="mono">src/requests/auth.py</span></td><td class="n">3</td></tr><tr><td class=""><span class="mono">src/requests/help.py</span></td><td class="n">3</td></tr></tbody></table>
+<h2 id="deps">Dependencies</h2>
+<p class="small">Read from <span class="mono">pyproject.toml, docs/requirements.txt</span>.</p>
+<h3>Declared but never imported</h3>
+<p class="small muted">Dead weight in the install, or a tool that is run rather than imported (formatters, type stubs, test plugins). Check before removing.</p>
+<p><span class="pill">pysocks</span> <span class="pill">pytest-cov</span> <span class="pill">pytest-httpbin</span> <span class="pill">httpbin</span> <span class="pill">wheel</span> <span class="pill">sphinx</span></p>
+<h3>Missing, but only for tests, docs or examples</h3>
+<p class="small muted">Nothing in the shipped code imports these, so an install will not break - but a fresh contributor running the tests or building the docs will hit them.</p>
+<p><span class="pill warn">pygments</span></p>
+<h3>Optional by design</h3>
+<p class="small muted">Imported only inside <span class="mono">try:</span> or a <span class="mono">TYPE_CHECKING</span> guard, so the code already handles their absence. Not counted as missing.</p>
+<p><span class="pill">BaseHTTPServer</span> <span class="pill">OpenSSL</span> <span class="pill">SimpleHTTPServer</span> <span class="pill">StringIO</span> <span class="pill">_typeshed</span> <span class="pill">cStringIO</span> <span class="pill">chardet</span> <span class="pill">charset_normalizer</span> <span class="pill">cryptography</span> <span class="pill">http</span> <span class="pill">io</span> <span class="pill">json</span> <span class="pill">netrc</span> <span class="pill">simplejson</span> <span class="pill">ssl</span> <span class="pill">typing</span> <span class="pill">typing_extensions</span> <span class="pill">urllib3</span> <span class="pill">winreg</span></p>
+<h2 id="secrets">Secrets</h2>
+<h3>4 more in test or fixture folders</h3><p class="small muted">Test certificates and sample keys are committed on purpose, so these are listed rather than raised. Worth a glance only if one of these folders holds something real.</p>
+<table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody><tr><td class="">private key block</td><td class=""><span class="mono">tests/certs/expired/ca/ca-private.key</span><span class="muted">:1</span></td></tr><tr><td class="">private key block</td><td class=""><span class="mono">tests/certs/expired/server/server.key</span><span class="muted">:1</span></td></tr><tr><td class="">private key block</td><td class=""><span class="mono">tests/certs/mtls/client/client.key</span><span class="muted">:1</span></td></tr><tr><td class="">private key block</td><td class=""><span class="mono">tests/certs/valid/server/server.key</span><span class="muted">:1</span></td></tr></tbody></table>
+<p class="pill good">Nothing that looks like a live credential.</p>
+<h2 id="method">Method and limits</h2><div class="card small">
+<ul><li><b>Nothing was executed.</b> No import, no install, no test run. Every finding comes from reading the files and the git log.</li><li><b>What was read:</b> 121 files listed by <span class="mono">git ls-files</span>, 0 binary files skipped.</li><li><b>Imports are static.</b> A module loaded from a variable name is invisible; literal globs and module paths are resolved and counted.</li><li><b>Churn is not blame.</b> A file changing often can mean it is central, not that it is bad.</li><li><b>Reachable is not covered.</b> This measures what the tests can see, which is the floor beneath coverage, not a substitute for it.</li></ul></div>
+<footer>Generated by Repo X-Ray. 121 files read in 1.0s. Nothing in this report left your machine.</footer>
+</div></body></html>
