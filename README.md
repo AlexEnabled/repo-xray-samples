@@ -13,3 +13,10 @@ outline, immich, documenso and netbox. See also *Why environment-variable linter
 which lists all 215 false findings the tool produced before it was fixed, grouped by cause.
 
 https://alexenabled.github.io/repo-xray-samples/
+
+---
+
+**[Why your code-analysis tool is lying to you](https://github.com/AlexEnabled/codebase-takeover-kit)**
+— eleven structural reasons a static reading of a codebase reaches a false conclusion, each one
+traced from a real run against netbox, immich, outline or documenso. One of them turned 970
+"dead" files into 16. Read it before you put any of this output in front of a client.
