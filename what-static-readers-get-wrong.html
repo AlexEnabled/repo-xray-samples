@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eleven ways a static analyser was confidently wrong about netbox, immich, outline and documenso - and the line of real code behind each one. From about 80 false findings to 15 real ones.">
+<link rel="canonical" href="https://alexenabled.github.io/repo-xray-samples/what-static-readers-get-wrong.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Repo X-Ray &amp; env-xray">
+<meta property="og:title" content="What a static reader gets wrong about a modern codebase">
+<meta property="og:description" content="Eleven ways a static analyser was confidently wrong about netbox, immich, outline and documenso - and the line of real code behind each one. From about 80 false findings to 15 real ones.">
+<meta property="og:url" content="https://alexenabled.github.io/repo-xray-samples/what-static-readers-get-wrong.html">
+<meta property="og:image" content="https://alexenabled.github.io/repo-xray-samples/og-repo-xray.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What a static reader gets wrong about a modern codebase">
+<meta name="twitter:description" content="Eleven ways a static analyser was confidently wrong about netbox, immich, outline and documenso - and the line of real code behind each one. From about 80 false findings to 15 real ones.">
+<meta name="twitter:image" content="https://alexenabled.github.io/repo-xray-samples/og-repo-xray.png">
+<title>What a static reader gets wrong about a modern codebase</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e4e7ee;--ink:#161a21;--muted:#636c7d;--accent:#2f5fd0;--warn:#b4690e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--panel:#161920;--line:#262b35;--ink:#e9ebf0;--muted:#99a2b2;--accent:#7aa2f7;--warn:#e0a84a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:46px 20px 80px}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:20px;margin:40px 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:30px 0 6px}
+p{margin:12px 0}
+a{color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);margin:0 0 6px}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 26px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px ui-monospace,Menlo,Consolas,monospace;margin:14px 0}
+code{font:13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+pre code{border:0;padding:0;background:none}
+blockquote{border-left:3px solid var(--warn);margin:16px 0;padding:6px 14px;color:var(--ink);background:var(--panel);border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:11px 18px;margin:10px 0}
+footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+</style></head><body><div class="wrap">
+<h1>What a static reader gets wrong about a modern codebase</h1>
+<p class="lede">I had a tool that reported no false findings on requests, flask, express, cobra and
+ripgrep. Then I pointed it at four repositories people actually work in, and it told me 970 of
+immich's files were dead. Sixteen are.</p>
+
+<p>This is the whole list of what it got wrong, with the line of real code that caused each one.
+It is not a list of bugs in those four projects. It is a list of things a static reader has to
+understand before it has earned the right to tell you anything.</p>
+
+<h2>The repositories</h2>
+<p>Five tidy ones &mdash; <b>requests</b>, <b>flask</b>, <b>express</b>, <b>cobra</b>,
+<b>ripgrep</b> &mdash; and four that have everything a real codebase has: a monorepo layout,
+TypeScript path aliases, a filesystem router, a Python subproject, 250-package manifests.</p>
+<p><b>netbox</b> (1,140 source files, Django + TypeScript), <b>immich</b> (1,263; TypeScript,
+Svelte, Python, Dart, Rust), <b>outline</b> (2,098; TypeScript throughout),
+<b>documenso</b> (2,168; a Remix monorepo).</p>
+<table>
+<tr><th>Finding</th><th>Before</th><th>After</th><th>Of those, real</th></tr>
+<tr><td>Undeclared production imports, all four repos</td><td class="n">~80</td><td class="n">15</td><td class="n">15</td></tr>
+<tr><td>immich: files nothing reaches</td><td class="n">970</td><td class="n">16</td><td class="n">16</td></tr>
+<tr><td>immich: modules a test reaches</td><td class="n">5%</td><td class="n">71%</td><td class="n">&mdash;</td></tr>
+<tr><td>documenso: files nothing reaches</td><td class="n">204</td><td class="n">41</td><td class="n">41</td></tr>
+<tr><td>Five tidy repos: false findings</td><td class="n">0</td><td class="n">0</td><td class="n">&mdash;</td></tr>
+</table>
+<p class="small muted">The five tidy repositories never moved, which is exactly the problem: they
+could not have caught any of what follows.</p>
+
+<h2>1. The word "import" at the end of a string</h2>
+<p>Outline has this line:</p>
+<pre>analyticsName: "Navigate to import",</pre>
+<p>The pattern for an import statement allowed anything between <code>import</code> and the quoted
+module path, and "anything" includes newlines. So the match began at that lowercase
+<code>import</code>, took the closing quote as the opening one, and read the next hundred
+characters of JSX as a module name. The missing-dependency list contained entries like
+<code>, section: NavigationSection, icon: &lt;ImportIcon </code>.</p>
+<p>A dozen findings on outline were fragments of its own source code. Nothing erodes trust in a
+tool faster: you do not check the other findings, you close the tab.</p>
+<p><b>The rule:</b> an <code>import</code> or <code>export ... from</code> declaration begins a
+statement. It may only follow the start of a line, or <code>;</code> <code>}</code>
+<code>&gt;</code>. The <code>&gt;</code> matters more than it looks &mdash; Svelte and Vue write
+<code>&lt;script&gt;import X from "./X.svelte"</code> on one line, and anchoring to the line start
+alone missed every import in those files. <code>import(...)</code> and <code>require(...)</code>
+need no anchor, because the parenthesis is unambiguous.</p>
+
+<h2>2. A scope is part of an npm package's name</h2>
+<p>The dependency is <code>@tanstack/react-table</code>. The tool reduced it to
+<code>tanstack</code>, looked for that in package.json, did not find it, and reported it missing
+&mdash; from the manifest that declares it.</p>
+<p>Every scoped package in a modern TypeScript repository was a false finding. requests, flask and
+express have almost none, which is why this survived so long.</p>
+
+<h2>3. A dot-directory claimed a real package's name</h2>
+<p>Outline keeps a lint helper at <code>.oxlint/sequelize.mjs</code>. The tool indexed every file
+by the names it could be imported as, including its bare filename &mdash; so
+<code>sequelize</code> pointed at that helper. Every <code>import ... from "sequelize"</code> in
+the repository then resolved to it.</p>
+<p>This one is worth sitting with, because it fails twice in opposite directions. It invented 107
+import edges to a file nothing imports, and put that lint helper in the reading path as a thing
+the application depends on. And because a resolved import is never reported as external, it
+<em>hid</em> the real npm dependency from the manifest check. A single bad index entry produced
+both a false positive and a false negative.</p>
+<p><b>The rule:</b> a dot-directory is tool configuration, not a package. Its files keep their
+full path as a name, so a genuine relative import still resolves, but they never answer to a bare
+module name.</p>
+
+<h2>4. A repository imports its own code through three different alias systems</h2>
+<p>This is the one that caused the 970.</p>
+<p>Immich's web application writes <code>#lib/components/AdminCard.svelte</code>, 1,516 times.
+That is a Node subpath import, declared in <code>web/package.json</code>:</p>
+<pre>"imports": { "#lib": "./src/lib/index.js", "#lib/*": "./src/lib/*" }</pre>
+<p>Outline writes <code>@shared/utils/browser</code> and <code>~/components/Button</code>, which
+come from <code>compilerOptions.paths</code> in tsconfig.json. Documenso uses both.</p>
+<p>Resolve none of these and the import graph is not wrong in detail &mdash; it does not exist.
+Immich's web application came apart into unconnected files, so <em>every file was dead code</em>
+and test reach collapsed to 5%. The tool was not lying about immich. It was describing a graph it
+had failed to build, with total confidence.</p>
+<p>The subtlety: <b>these maps are declared per project, not at the top.</b> Immich's lives in
+<code>web/package.json</code>. Reading only the repository root finds nothing. A monorepo is the
+normal case now, not the exception.</p>
+
+<h2>5. The extension is part of the specifier</h2>
+<p><code>import Card from "./Card.svelte"</code>. The file index was keyed without extensions, so
+this never resolved. Sixty-one of immich's components &mdash; each one sitting in the same folder
+as the route that imports it, imported on a line directly above &mdash; were reported as dead
+code.</p>
+<p>The same applies to ESM-style TypeScript, where <code>./util.js</code> means
+<code>./util.ts</code>.</p>
+
+<h2>6. Nothing imports a route. The router finds it on disk.</h2>
+<p>A SvelteKit <code>+page.svelte</code>, a Remix <code>routes/dashboard.tsx</code>, a Next.js
+<code>app/settings/page.tsx</code> &mdash; no file imports any of them. 198 of the remaining
+"dead" files across immich and documenso were route modules doing exactly what they are supposed
+to.</p>
+<p>The tempting fix is to ignore every <code>routes/</code> directory. That is also wrong:
+outline keeps ordinary, imported Koa handlers in <code>server/routes/</code>, and a tool that
+excludes them can never again tell you about a route nobody calls. So the exclusion applies only
+where the repository actually declares a filesystem router, and it tests a path
+<em>segment</em> rather than a substring. <code>app/</code> gets a narrower rule than
+<code>routes/</code>, because <code>app/</code> is just as often an ordinary source folder.</p>
+
+<h2>7. The manifest has more sections than it used to</h2>
+<p>Immich's machine-learning subproject declares pytest and locust in
+<code>[dependency-groups]</code> &mdash; PEP 735, which is where uv-managed projects now put test
+and lint dependencies. Unparsed, the tool reported them missing from the file that declares them
+nine lines further down.</p>
+
+<h2>8. In Python, the import name is usually not the package name</h2>
+<p>You install <code>djangorestframework</code> and import <code>rest_framework</code>. You
+install <code>django-filter</code> and import <code>django_filters</code> &mdash; note the
+<code>s</code>. Netbox declares every one of these, and fourteen of them were reported as
+missing.</p>
+<p>There is no algorithm for this. It is a table, and a tool that does not carry one will be
+wrong about every Django repository it ever reads.</p>
+
+<h2>9. Some modules do not exist until build time</h2>
+<p><code>$app/navigation</code> is synthesised by SvelteKit. <code>virtual:</code> is Vite,
+<code>astro:content</code> is Astro. There is no package to install and no file to find, so no
+manifest will ever declare them, so they can never stop being findings. Pure noise, forever.</p>
+
+<h2>10. A test file is not a production requirement</h2>
+<p><code>server/queues/tasks/ExportJSONTask.test.ts</code> is a test. The tool was guessing from
+directory names &mdash; looking for a <code>tests/</code> folder &mdash; and there isn't one, so
+what it imported was reported as something that breaks your production install.</p>
+<p>The repository already knew that file was a test. The fix was to ask it instead of guessing.
+The same applied to build configuration: what <code>vite.config.ts</code> imports is needed to
+build the project, not to run it.</p>
+
+<h2>11. The same question, asked twice, got two different answers</h2>
+<p>This one I found by accident, and it is the worst of them.</p>
+<p>The in-degree table was built by iterating sets. Python randomises set iteration order per
+process, so the insertion order changed every run &mdash; and with it every tie in a sort that had
+no second key. One run reported <code>adapters.py</code> (748 lines) as requests' most-imported
+module; the next reported <code>hooks.py</code> (48 lines).</p>
+<p>Both answers were defensible. Both were ties. But a tool that answers differently each time it
+is asked cannot be checked, and a finding nobody can check is worth nothing at all. There are now
+explicit tie-breaks in every ranking, and a test that runs the analysis under three different hash
+seeds and demands one identical report.</p>
+
+<h2>What was left</h2>
+<p>Fifteen undeclared production imports across 8,700 source files, and I checked every one by
+hand against the manifest that was supposed to declare it. All fifteen are real: things like
+outline importing <code>koa-compose</code> and <code>express</code> without declaring either, and
+netbox importing <code>prometheus_client</code> while declaring only
+<code>django-prometheus</code>, which happens to depend on it. They work today and break the day a
+transitive dependency changes.</p>
+<p>My favourite finding is netbox's. The tool reported an undeclared import called
+<code>netbox_missing_dependency</code>, and filed it as development-only. The file is
+<code>netbox/netbox/tests/dummy_plugin/broken_import.py</code>, and its entire contents are a
+docstring reading "Fixture module whose import fails, for _load_resource error propagation
+tests." followed by <code>import netbox_missing_dependency</code>.</p>
+<p>A deliberately broken import, in a test fixture, correctly identified as both &mdash; found, and
+kept off the list of things that will break your deploy.</p>
+
+<h2>The point</h2>
+<p>Each of these eleven was a confident, specific, checkable claim about real code. Each was
+wrong. And the five tidy repositories that this tool was originally measured against could not
+have caught a single one, because they do not use path aliases, or a filesystem router, or scoped
+packages, or a monorepo layout, or <code>[dependency-groups]</code>.</p>
+<p>If you are evaluating any tool that tells you what is dead or what is missing, this is the test
+worth running: point it at something with a <code>tsconfig.json</code> full of
+<code>paths</code>, and see whether it says your entire application is dead code. Then check three
+of its findings by hand. If all three are fine, you have learned what the tool is worth.</p>
+<p>There are now 53 tests in this one, and most of them are an item on this list.</p>
+
+<p><a class="cta" href="index.html">See the reports these came from</a></p>
+<p class="small muted">Repo X-Ray reads a codebase you do not know and writes one HTML page:
+what to read first, what is load-bearing, where the risk is, what your tests cannot see, what
+breaks in CI. It never imports, installs, runs or uploads anything. Measurements taken 5 December
+2026 against the repositories named above, at the commits checked out that day.</p>
+
+</div></body></html>

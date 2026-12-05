@@ -37,6 +37,15 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:v
 <h1>Repo X-Ray</h1>
 <p class="lede">You have just been handed a codebase you do not know. One command, one HTML page, under a second.</p>
 <pre>repo-xray ~/work/their-codebase --open</pre>
+<h2>It tells you what to read first &mdash; and it can prove it</h2>
+<p>Not a ranking. A cover. The fewest files that are the <i>only import route</i> into most of the
+codebase, so the claim is one you can check by hand: nothing in those files is reachable by an
+import without passing through one of the entrances listed. On outline that is 1,657 of 2,098
+files behind five entrances; on immich, 779 of 1,263.</p>
+<p>Each entrance also names the files the rest of its region depends on most &mdash; the models,
+types and base classes the code is written in terms of. Where the graph is too flat for this to
+mean anything, as in a single-package Go project, the report says so instead of guessing.</p>
+
 <h2>Run something free, right now</h2>
 <p><b><a href="https://github.com/AlexEnabled/repo-xray-lite">repo-xray-lite</a></b> is one Python file, MIT licensed, no dependencies and no install. It answers the first ten minutes of questions &mdash; how do I run this, what is big, what changes constantly, who is the only person who has ever touched it, is a credential committed:</p>
 <pre>curl -O https://raw.githubusercontent.com/AlexEnabled/repo-xray-lite/master/repo-xray-lite.py
@@ -51,6 +60,11 @@ python3 repo-xray-lite.py /path/to/repo</pre>
   <a class="card" href="cobra.html"><b>cobra</b> <span style="opacity:.6">Go</span><span>100% test-reachable; command.go at 252 commits</span></a>
   <a class="card" href="ripgrep.html"><b>ripgrep</b> <span style="opacity:.6">Rust</span><span>63% reachable by import - the rest is integration tests running the built binary</span></a>
 </div>
+<p>Tidy libraries are the easy case. These two are what you are actually handed:</p>
+<div class="cards">
+  <a class="card" href="outline.html"><b>outline</b> <span style="opacity:.6">2,098 files</span><span>Five entrances cover 79%; 4 undeclared imports in a 258-package manifest</span></a>
+  <a class="card" href="immich.html"><b>immich</b> <span style="opacity:.6">1,263 files, 5 languages</span><span>13 manifests, a Node subpath-import map and a filesystem router; 71% test-reachable</span></a>
+</div>
 <h2>What it answers</h2>
 <ul>
 <li><b>How do I run this?</b> Entry points, npm scripts, make targets, Dockerfile commands, CI steps - including the ones in subfolders.</li>
@@ -62,7 +76,8 @@ python3 repo-xray-lite.py /path/to/repo</pre>
 <h2>Why the findings are worth reading</h2>
 <p>Dead-code tools fail the same way: confidently wrong, you check three findings, all three are fine, and you never open the tool again.</p>
 <p><a href="why-dead-code-tools-lie.html"><b>Fifteen ways a static analyser lies to you</b></a> &mdash; every false finding this tool produced on the repositories above, and what each one actually was. It is the most useful thing on this site even if you never buy anything.</p>
-<p>On the five repositories above it reports <b>no missing production dependencies and no dead files</b>, because there are none. It knows that an import inside <code>try: / except ImportError:</code> is optional by design, that <code>node:path</code> is a builtin, that a package imported only from <code>docs/</code> is a dev dependency, that config files and <code>scripts/</code> tools are run rather than imported, and that <code>import.meta.glob('./*.tsx')</code> really does load those files. Where code is loaded from a variable it cannot resolve, the report says the dead-code list cannot be trusted rather than guessing.</p>
+<p><a href="what-static-readers-get-wrong.html"><b>What a static reader gets wrong about a modern codebase</b></a> &mdash; and then I pointed it at four repositories people actually work in, and it said 970 of immich's files were dead. Sixteen are. Eleven causes, with the line of real code behind each, and how about 80 false findings became 15 real ones.</p>
+<p>On the five tidy repositories above it reports <b>no missing production dependencies and no dead files</b>, because there are none. On the four large modern ones it reports 15 undeclared production imports across 8,700 source files, and every one of them is real. It knows that an import inside <code>try: / except ImportError:</code> is optional by design, that <code>node:path</code> is a builtin, that a package imported only from <code>docs/</code> is a dev dependency, that config files and <code>scripts/</code> tools are run rather than imported, and that <code>import.meta.glob('./*.tsx')</code> really does load those files. Where code is loaded from a variable it cannot resolve, the report says the dead-code list cannot be trusted rather than guessing.</p>
 <h2>It never runs your code</h2>
 <p>No import, no install, no test run, no network. It will not even read per-file history on a partial clone, because that would quietly download every missing file.</p>
 <p><a class="cta" href="https://appenable.gumroad.com/l/aiblnz">Get Repo X-Ray - $39</a></p>
